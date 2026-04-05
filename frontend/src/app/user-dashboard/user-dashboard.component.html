@@ -1,0 +1,135 @@
+<div class="user-dashboard">
+
+  <!-- ===============================
+        TOP BAR
+  ================================ -->
+  <mat-toolbar class="top-toolbar">
+
+    <div class="toolbar-left">
+      <mat-icon>account_circle</mat-icon>
+      <span class="title">User Dashboard</span>
+    </div>
+
+    <span class="spacer"></span>
+
+    <button
+      mat-stroked-button
+      color="warn"
+      (click)="logout()"
+    >
+      <mat-icon>logout</mat-icon>
+      Logout
+    </button>
+
+  </mat-toolbar>
+
+
+  <!-- ===============================
+        MAIN TABS
+  ================================ -->
+  <mat-tab-group
+    class="dashboard-tabs"
+    animationDuration="300ms"
+    mat-stretch-tabs
+    (selectedTabChange)="onTabChange($event)"
+  >
+
+    <!-- NOTICE TAB -->
+    <mat-tab>
+      <ng-template mat-tab-label>
+        <mat-icon>history</mat-icon>
+        Notice History
+      </ng-template>
+
+      <div class="tab-content">
+        <app-notice-board mode="user"></app-notice-board>
+      </div>
+    </mat-tab>
+
+
+    <!-- CONTACT ADMIN -->
+    <mat-tab>
+      <ng-template mat-tab-label>
+        <mat-icon>mail</mat-icon>
+        Contact Admin
+      </ng-template>
+
+      <div class="tab-content">
+        <mat-card class="dashboard-card contact-card">
+
+          <mat-card-header>
+            <mat-card-title>
+              Send Message to Admin
+            </mat-card-title>
+            <mat-card-subtitle>
+              Your message will be reviewed by administrators
+            </mat-card-subtitle>
+          </mat-card-header>
+
+          <mat-divider></mat-divider>
+
+          <mat-card-content>
+            <mat-form-field appearance="fill" class="full-width">
+              <mat-label>Your Message</mat-label>
+              <mat-icon matPrefix>edit</mat-icon>
+              <textarea
+                matInput
+                rows="4"
+                [(ngModel)]="adminMessage">
+              </textarea>
+            </mat-form-field>
+          </mat-card-content>
+
+          <mat-card-actions align="end">
+            <button
+              mat-flat-button
+              color="primary"
+              class="send-btn"
+              (click)="sendToAdmin()"
+              [disabled]="!adminMessage.trim()"
+            >
+              <mat-icon>send</mat-icon>
+              Send Message
+            </button>
+          </mat-card-actions>
+
+        </mat-card>
+      </div>
+    </mat-tab>
+
+
+    <!-- SECURE AREA -->
+    <mat-tab>
+      <ng-template mat-tab-label>
+        <mat-icon>security</mat-icon>
+        Secure Area
+      </ng-template>
+
+      <div class="tab-content">
+        <mat-card class="dashboard-card secure-card">
+
+          <mat-card-header>
+            <mat-card-title>
+              Secure Section
+            </mat-card-title>
+          </mat-card-header>
+
+          <mat-divider></mat-divider>
+
+          <mat-card-content>
+            <div class="secure-info">
+              <mat-icon>lock_clock</mat-icon>
+              <p>
+                This area is protected by inactivity timeout.
+                You will be logged out automatically if inactive.
+              </p>
+            </div>
+          </mat-card-content>
+
+        </mat-card>
+      </div>
+    </mat-tab>
+
+  </mat-tab-group>
+
+</div>

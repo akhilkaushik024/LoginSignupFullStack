@@ -1,0 +1,157 @@
+<!-- ===============================
+      ADMIN COMPOSE SECTION
+================================ -->
+
+<mat-card
+  *ngIf="mode === 'admin'"
+  class="compose-card"
+>
+
+  <div class="compose-header">
+
+    <div class="header-left">
+
+      <mat-icon>campaign</mat-icon>
+
+      <h2>Publish Notice</h2>
+
+    </div>
+
+  </div>
+
+
+
+  <div class="compose-content">
+
+    <!-- Target Role -->
+    <mat-form-field
+      appearance="fill"
+      class="target-field"
+    >
+
+      <mat-label>Audience</mat-label>
+
+      <mat-select [(ngModel)]="targetRole">
+
+        <mat-option value="All">
+          Admin + User
+        </mat-option>
+
+        <mat-option value="Admin">
+          Admin Only
+        </mat-option>
+
+        <mat-option value="User">
+          User Only
+        </mat-option>
+
+      </mat-select>
+
+    </mat-form-field>
+
+
+
+    <!-- Message -->
+    <mat-form-field
+      appearance="fill"
+      class="message-field"
+    >
+
+      <mat-label>Write your message...</mat-label>
+
+      <textarea
+        matInput
+        rows="4"
+        [(ngModel)]="newNotice"
+      >
+      </textarea>
+
+    </mat-form-field>
+
+  </div>
+
+
+
+  <div class="compose-actions">
+
+    <button
+      mat-flat-button
+      color="primary"
+      class="send-btn"
+      (click)="publish()"
+    >
+
+      <mat-icon>send</mat-icon>
+      Publish Notice
+
+    </button>
+
+  </div>
+
+</mat-card>
+
+
+
+<!-- ===============================
+          NOTICE FEED
+================================ -->
+
+<div class="notice-feed">
+
+  <ng-container
+    *ngIf="(notices$ | async) as notices"
+  >
+
+    <div
+      *ngFor="let n of notices"
+      class="notice-row"
+      [class.right]="n.isMine"
+    >
+
+      <!-- Avatar -->
+      <div
+        class="avatar"
+        *ngIf="!n.isMine"
+      >
+        {{ n.senderName?.charAt(0) }}
+      </div>
+
+
+
+      <!-- Message Card -->
+      <div
+        class="notice-card"
+        [class.mine]="n.isMine"
+      >
+
+        <div class="notice-header">
+
+          <span class="name">
+            {{ n.senderName }}
+          </span>
+
+          <span class="role">
+            {{ n.senderRole }}
+          </span>
+
+        </div>
+
+
+
+        <div class="notice-body">
+          {{ n.message }}
+        </div>
+
+
+
+        <div class="notice-footer">
+          {{ n.createdAt | date:'medium' }}
+        </div>
+
+      </div>
+
+    </div>
+
+  </ng-container>
+
+</div>

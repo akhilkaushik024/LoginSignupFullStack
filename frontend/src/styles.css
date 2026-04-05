@@ -1,0 +1,56 @@
+:root {
+   --ink-dark: #4A4A4A;
+  --ink-gray: #CBCBCB;
+  --ink-ivory: #FFFFE3; 
+  --ink-accent: #6D8196; 
+
+  --text-primary: #2E2E2E;
+   --text-secondary: #6B6B6B;
+  } 
+  
+  html, body {
+     height: 100%;
+     margin: 0;
+      background: var(--ink-ivory);
+       font-family: "Inter", "Segoe UI", sans-serif;
+      }
+
+
+   
+   * {
+     box-sizing: border-box;
+      font-family: 'Inter', 'Segoe UI', Roboto, sans-serif; 
+    }
+
+    body { 
+      margin: 0;
+       background: linear-gradient(135deg, #f5f7fa, #eef1f5);
+        color: #2c2c2c;
+       }
+
+
+    
+     .mat-card {
+       border-radius: 16px !important; 
+    }
+     .mat-toolbar {
+       border-radius: 0 0 18px 18px; 
+      }
+      .mat-tab-group {
+         background: transparent;
+        } 
+
+
+      
+       button {
+         border-radius: 10px !important;
+          text-transform: none !important;
+           font-weight: 500;
+          }
+
+
+
+ table {
+   border-radius: 12px;
+    overflow: hidden;
+   }

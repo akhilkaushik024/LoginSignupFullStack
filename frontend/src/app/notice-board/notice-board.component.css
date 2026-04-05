@@ -1,0 +1,211 @@
+
+
+.compose-card {
+  max-width: 950px;
+  margin: 30px auto;
+  padding: 30px;
+
+  border-radius: 24px;
+
+  background: rgba(255, 255, 255, 0.95);
+
+  backdrop-filter: blur(10px);
+
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.12);
+
+  transition: all 0.3s ease;
+}
+
+.compose-card:hover {
+  transform: translateY(-3px);
+}
+
+.compose-header {
+  margin-bottom: 20px;
+}
+
+.header-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.header-left mat-icon {
+  font-size: 28px;
+  color: #4f46e5;
+}
+
+.compose-header h2 {
+  font-weight: 600;
+  margin: 0;
+}
+
+
+
+
+.compose-content {
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+  gap: 20px;
+}
+
+.target-field,
+.message-field {
+  width: 100%;
+}
+
+
+
+
+.compose-actions {
+  margin-top: 25px;
+  text-align: right;
+}
+
+.send-btn {
+  border-radius: 14px;
+  padding: 10px 20px;
+
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+
+  font-weight: 500;
+
+  transition: all 0.3s ease;
+}
+
+.send-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(79, 70, 229, 0.35);
+}
+
+
+
+
+.notice-feed {
+  max-width: 950px;
+  margin: 20px auto;
+  padding: 10px 20px;
+}
+
+
+
+.notice-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.notice-row.right {
+  justify-content: flex-end;
+}
+
+
+
+
+.avatar {
+  width: 42px;
+  height: 42px;
+
+  border-radius: 50%;
+
+  background: linear-gradient(135deg, #4f46e5, #6366f1);
+
+  color: white;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  font-weight: 600;
+  font-size: 16px;
+}
+
+
+
+
+.notice-card {
+  max-width: 65%;
+  padding: 16px 18px;
+
+  border-radius: 18px;
+
+  background: #ffffff;
+
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
+
+  transition: all 0.25s ease;
+}
+
+.notice-card:hover {
+  transform: translateY(-2px);
+}
+
+
+
+
+.notice-card.mine {
+  background: linear-gradient(135deg, #e0f2fe, #dbeafe);
+}
+
+
+
+
+.notice-header {
+  display: flex;
+  gap: 10px;
+  font-size: 13px;
+  margin-bottom: 6px;
+}
+
+.name {
+  font-weight: 600;
+  color: #1e293b;
+}
+
+.role {
+  font-size: 12px;
+  color: #64748b;
+}
+
+.notice-body {
+  font-size: 14px;
+  line-height: 1.5;
+  color: #334155;
+}
+
+.notice-footer {
+  margin-top: 8px;
+  font-size: 11px;
+  text-align: right;
+  color: #94a3b8;
+}
+
+
+
+
+@media (max-width: 768px) {
+
+  .compose-content {
+    grid-template-columns: 1fr;
+  }
+
+  .notice-card {
+    max-width: 85%;
+  }
+
+}
+
+@media (max-width: 480px) {
+
+  .compose-card {
+    padding: 20px;
+  }
+
+  .notice-feed {
+    padding: 5px 10px;
+  }
+
+}

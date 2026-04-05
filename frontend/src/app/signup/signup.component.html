@@ -1,0 +1,158 @@
+<div class="signup-wrapper">
+
+  <mat-card class="signup-card">
+
+    <!-- Header -->
+    <div class="card-header">
+
+      <mat-icon>person_add</mat-icon>
+
+      <h2>Signup</h2>
+
+      <p>Register to access the system</p>
+
+    </div>
+
+
+
+    <form
+      [formGroup]="signupForm"
+      (ngSubmit)="onSignup()"
+    >
+
+      <!-- First Name -->
+      <mat-form-field
+        appearance="fill"
+        class="full-width"
+      >
+
+        <mat-label>First Name</mat-label>
+
+        <mat-icon matPrefix>badge</mat-icon>
+
+        <input
+          matInput
+          formControlName="firstName"
+        />
+
+      </mat-form-field>
+
+
+
+      <!-- Last Name -->
+      <mat-form-field
+        appearance="fill"
+        class="full-width"
+      >
+
+        <mat-label>Last Name</mat-label>
+
+        <mat-icon matPrefix>badge</mat-icon>
+
+        <input
+          matInput
+          formControlName="lastName"
+        />
+
+      </mat-form-field>
+
+
+
+      <!-- Email -->
+      <mat-form-field
+        appearance="fill"
+        class="full-width"
+      >
+
+        <mat-label>Email</mat-label>
+
+        <mat-icon matPrefix>email</mat-icon>
+
+        <input
+          matInput
+          type="email"
+          formControlName="email"
+        />
+
+      </mat-form-field>
+
+
+
+      <!-- Password -->
+      <mat-form-field
+        appearance="fill"
+        class="full-width"
+      >
+
+        <mat-label>Password</mat-label>
+
+        <mat-icon matPrefix>lock</mat-icon>
+
+        <input
+          matInput
+          type="password"
+          formControlName="password"
+        />
+
+      </mat-form-field>
+
+
+
+      <!-- Confirm Password -->
+      <mat-form-field
+        appearance="fill"
+        class="full-width"
+      >
+
+        <mat-label>Confirm Password</mat-label>
+
+        <mat-icon matPrefix>lock_outline</mat-icon>
+
+        <input
+          matInput
+          type="password"
+          formControlName="confirmPassword"
+        />
+
+        <mat-error
+          *ngIf="signupForm.hasError('passwordMismatch')"
+        >
+          Passwords do not match
+        </mat-error>
+
+      </mat-form-field>
+
+
+
+      <!-- Submit Button -->
+      <button
+        mat-flat-button
+        color="primary"
+        class="signup-btn"
+        type="submit"
+        [disabled]="signupForm.invalid"
+      >
+
+        <mat-icon>how_to_reg</mat-icon>
+        Register
+
+      </button>
+
+
+
+      <!-- Footer -->
+      <div class="footer-links">
+
+        <span>Already have an account?</span>
+
+        <a routerLink="/login">
+          Back to Login
+        </a>
+
+      </div>
+
+    </form>
+
+  </mat-card>
+
+</div>

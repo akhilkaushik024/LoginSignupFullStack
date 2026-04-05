@@ -1,0 +1,310 @@
+<div class="admin-dashboard">
+
+ 
+  <mat-toolbar class="top-toolbar">
+
+    <div class="toolbar-left">
+
+      <mat-icon>dashboard</mat-icon>
+
+      <span class="title">
+        Admin Dashboard
+      </span>
+
+    </div>
+
+    <span class="spacer"></span>
+
+    <button
+      mat-stroked-button
+      color="warn"
+      (click)="logout()"
+    >
+
+      <mat-icon>logout</mat-icon>
+      Logout
+
+    </button>
+
+  </mat-toolbar>
+
+
+
+ 
+  <mat-tab-group
+    class="dashboard-tabs"
+    animationDuration="300ms"
+    mat-stretch-tabs
+    (selectedTabChange)="onTabChange($event)"
+  >
+
+
+    
+    <mat-tab>
+
+      <ng-template mat-tab-label>
+
+        <mat-icon>verified_user</mat-icon>
+        User Approvals
+
+      </ng-template>
+
+
+
+      <div class="tab-content">
+
+        <mat-card class="dashboard-card">
+
+          <mat-card-header>
+
+            <mat-card-title>
+              Pending User Requests
+            </mat-card-title>
+
+          
+
+          </mat-card-header>
+
+
+
+          <mat-divider></mat-divider>
+
+
+
+         
+          <div class="table-container">
+
+            <table
+              mat-table
+              [dataSource]="pendingUsers"
+              class="styled-table"
+            >
+
+
+          
+              <ng-container matColumnDef="firstName">
+
+                <th mat-header-cell *matHeaderCellDef>
+                  First Name
+                </th>
+
+                <td mat-cell *matCellDef="let user">
+                  {{ user.firstName }}
+                </td>
+
+              </ng-container>
+
+
+
+           
+              <ng-container matColumnDef="lastName">
+
+                <th mat-header-cell *matHeaderCellDef>
+                  Last Name
+                </th>
+
+                <td mat-cell *matCellDef="let user">
+                  {{ user.lastName }}
+                </td>
+
+              </ng-container>
+
+
+
+           
+              <ng-container matColumnDef="email">
+
+                <th mat-header-cell *matHeaderCellDef>
+                  Email
+                </th>
+
+                <td mat-cell *matCellDef="let user">
+                  {{ user.email }}
+                </td>
+
+              </ng-container>
+
+
+
+              <ng-container matColumnDef="role">
+
+                <th mat-header-cell *matHeaderCellDef>
+                  Role
+                </th>
+
+                <td mat-cell *matCellDef="let user">
+
+                  <mat-form-field
+                    appearance="fill"
+                    class="role-select"
+                  >
+
+                    <mat-label>Select Role</mat-label>
+
+                    <mat-select
+                      [(ngModel)]="user.assignedRole"
+                    >
+
+                      <mat-option value="admin">
+                        Admin
+                      </mat-option>
+
+                      <mat-option value="user">
+                        User
+                      </mat-option>
+
+                    </mat-select>
+
+                  </mat-form-field>
+
+                </td>
+
+              </ng-container>
+
+
+
+        
+              <ng-container matColumnDef="action">
+
+                <th mat-header-cell *matHeaderCellDef>
+                  Action
+                </th>
+
+                <td mat-cell *matCellDef="let user">
+
+                  <button
+                    mat-flat-button
+                    color="primary"
+                    class="approve-btn"
+                    [disabled]="!user.assignedRole"
+                    (click)="approveUser(user)"
+                  >
+
+                    <mat-icon>check_circle</mat-icon>
+                    Approve
+
+                  </button>
+
+                </td>
+
+              </ng-container>
+
+
+
+              <tr
+                mat-header-row
+                *matHeaderRowDef="displayedColumns"
+              >
+              </tr>
+
+              <tr
+                mat-row
+                *matRowDef="
+                  let row;
+                  columns: displayedColumns;
+                "
+              >
+              </tr>
+
+            </table>
+
+          </div>
+
+
+
+         
+          <div
+            *ngIf="pendingUsers.length === 0"
+            class="empty-box"
+          >
+
+            <mat-icon>task_alt</mat-icon>
+
+            <p>No pending approvals</p>
+
+          </div>
+
+        </mat-card>
+
+      </div>
+
+    </mat-tab>
+
+
+
+
+    <mat-tab>
+
+      <ng-template mat-tab-label>
+
+        <mat-icon>campaign</mat-icon>
+        Notice Board
+
+      </ng-template>
+
+
+      <div class="tab-content notice-section">
+
+        <app-notice-board
+          mode="admin"
+        ></app-notice-board>
+
+      </div>
+
+    </mat-tab>
+
+
+
+ 
+  
+    <mat-tab>
+
+      <ng-template mat-tab-label>
+
+        <mat-icon>analytics</mat-icon>
+        Analytics
+
+      </ng-template>
+
+
+
+      <div class="tab-content">
+
+        <mat-card
+          class="dashboard-card analytics-card"
+        >
+
+          <mat-card-header>
+
+            <mat-card-title>
+              Notice Statistics
+            </mat-card-title>
+
+            <mat-card-subtitle>
+              Performance and activity overview
+            </mat-card-subtitle>
+
+          </mat-card-header>
+
+
+
+          <mat-divider></mat-divider>
+
+
+
+          <mat-card-content>
+
+            <app-dashboard-analytics>
+            </app-dashboard-analytics>
+
+          </mat-card-content>
+
+        </mat-card>
+
+      </div>
+
+    </mat-tab>
+
+  </mat-tab-group>
+
+</div>

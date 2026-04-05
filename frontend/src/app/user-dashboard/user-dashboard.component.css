@@ -1,0 +1,236 @@
+/* ===============================
+   MAIN LAYOUT
+================================ */
+
+.user-dashboard {
+  min-height: 100vh;
+  padding: 25px;
+  background: linear-gradient(135deg, #eef2ff, #f8fafc);
+  font-family: "Segoe UI", sans-serif;
+}
+
+
+/* ===============================
+   TOOLBAR
+================================ */
+
+.top-toolbar {
+  display: flex;
+  align-items: center;
+
+  background: linear-gradient(135deg, #4f46e5, #6366f1);
+
+  color: white;
+
+  padding: 14px 25px;
+
+  border-radius: 18px;
+
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+}
+
+.toolbar-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.title {
+  font-size: 22px;
+  font-weight: 600;
+}
+
+.spacer {
+  flex: 1;
+}
+
+
+/* ===============================
+   LOGOUT BUTTON (FIXED)
+================================ */
+
+.top-toolbar button {
+  background: white !important;
+  color: #4f46e5 !important;
+
+  border: 2px solid #4f46e5;
+
+  font-weight: 600;
+
+  border-radius: 12px;
+
+  padding: 6px 18px;
+
+  cursor: pointer;
+
+  transition: all 0.25s ease;
+}
+
+.top-toolbar button:hover {
+  background: #4f46e5 !important;
+  color: white !important;
+
+  transform: translateY(-1px);
+
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.25);
+}
+
+
+/* ===============================
+   TABS
+================================ */
+
+.dashboard-tabs {
+  margin-top: 30px;
+
+  background: white;
+
+  border-radius: 20px;
+
+  overflow: hidden;
+
+  box-shadow: 0 12px 25px rgba(0, 0, 0, 0.08);
+}
+
+
+/* ===============================
+   TAB CONTENT
+================================ */
+
+.tab-content {
+  padding: 25px;
+}
+
+
+/* ===============================
+   CARDS
+================================ */
+
+.dashboard-card {
+  background: rgba(255, 255, 255, 0.95);
+
+  backdrop-filter: blur(10px);
+
+  border-radius: 22px;
+
+  padding: 20px;
+
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.12);
+
+  transition: all 0.3s ease;
+}
+
+.dashboard-card:hover {
+  transform: translateY(-3px);
+
+  box-shadow: 0 16px 35px rgba(0, 0, 0, 0.15);
+}
+
+
+/* ===============================
+   CONTACT CARD
+================================ */
+
+.contact-card {
+  max-width: 700px;
+  margin: auto;
+}
+
+
+/* ===============================
+   SECURE CARD
+================================ */
+
+.secure-card {
+  max-width: 600px;
+
+  margin: auto;
+
+  border-left: 6px solid #6366f1;
+
+  background: white;
+
+  border-radius: 20px;
+
+  padding: 22px;
+
+  box-shadow: 0 10px 22px rgba(0, 0, 0, 0.1);
+}
+
+
+/* ===============================
+   SECURE INFO
+================================ */
+
+.secure-info {
+  display: flex;
+  align-items: center;
+
+  gap: 12px;
+
+  margin-top: 10px;
+}
+
+.secure-info mat-icon {
+  color: #4f46e5;
+
+  font-size: 32px;
+}
+
+
+/* ===============================
+   BUTTONS
+================================ */
+
+.send-btn {
+  border-radius: 14px;
+
+  display: flex;
+  align-items: center;
+
+  gap: 6px;
+
+  transition: all 0.3s ease;
+}
+
+.send-btn:hover {
+  transform: translateY(-2px);
+
+  box-shadow: 0 8px 20px rgba(79, 70, 229, 0.35);
+}
+
+
+/* ===============================
+   INPUTS
+================================ */
+
+.full-width {
+  width: 100%;
+}
+
+
+/* ===============================
+   RESPONSIVE
+================================ */
+
+@media (max-width: 768px) {
+
+  .user-dashboard {
+    padding: 15px;
+  }
+
+  .title {
+    font-size: 18px;
+  }
+
+  .tab-content {
+    padding: 15px;
+  }
+}
+
+@media (max-width: 480px) {
+
+  .dashboard-card {
+    padding: 15px;
+  }
+}

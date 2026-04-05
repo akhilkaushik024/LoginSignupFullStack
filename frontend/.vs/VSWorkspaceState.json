@@ -1,0 +1,15 @@
+{
+  "ExpandedNodes": [
+    "",
+    "\\src",
+    "\\src\\app",
+    "\\src\\app\\dashboard-analytics",
+    "\\src\\app\\guards",
+    "\\src\\app\\login",
+    "\\src\\app\\notice-board",
+    "\\src\\app\\services",
+    "\\src\\app\\signup",
+    "\\src\\app\\user-dashboard"
+  ],
+  "PreviewInSolutionExplorer": false
+}
